@@ -47,3 +47,16 @@ npm run build
 - DELETE `/api/tasks/:id`
 
 The backend uses an in-memory store with seed data and is not persistent. For production, replace with a real database and authentication.
+
+## Vercel Postgres
+
+1. Create a Vercel Postgres database and copy the connection string.
+2. Set `POSTGRES_URL` (and `POSTGRES_PRISMA_URL`/`POSTGRES_URL_NON_POOLING` if provided) in your environment locally and on Vercel project settings.
+3. Run migrations and seed locally:
+
+```bash
+POSTGRES_URL="<your-connection-string>" npm run db:migrate
+POSTGRES_URL="<your-connection-string>" npm run db:seed
+```
+
+When `POSTGRES_URL` is set, the server uses SQL; otherwise it falls back to in-memory.
